@@ -1,4 +1,17 @@
-
+# ISM2411 Lab 14 — Clean a Messy Sales CSV
+# Name: Liam Smith
+#
+# Reflection 1:
+# Dropping the 65 dates that became NaT felt the most unclear. Some were junk like "TBD," but some
+# could have been real orders in a different format. I would need to see the original orders to decide.
+#
+# Reflection 2:
+# Yes, my comments in Exercises 3 and 6 explain why I filled, dropped, or kept data, not just what
+# the code does. Someone new to the dataset could follow my reasoning from them.
+#
+# Reflection 3:
+# I was surprised that one fake order showed $59,994 in revenue because of a 9,999 placeholder.
+# I also didn't expect 83 orders with negative revenue, which were returns.
 
 
 import pandas as pd
