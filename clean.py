@@ -20,3 +20,41 @@ print((df.isnull().mean() * 100).round(2))
 print("\n=== Exercise 2: Column names ===")
 df.columns = df.columns.str.lower().str.replace(" ", "_")
 print(df.columns.tolist())
+
+# Exercise 3
+print("\n=== Exercise 3: Missing values ===")
+print("Shape before:", df.shape)
+
+# quantity_sold is the only numeric column with gaps, and only 1.96% of rows are missing.
+# With that few gaps, filling with the mean keeps those orders without shifting the totals much.
+df["quantity_sold"] = df["quantity_sold"].fillna(df["quantity_sold"].mean())
+
+# Drop rows missing order_id or order_date. Without an ID we can't tell orders apart or find
+# duplicates, and without a date the order can't be used in any time-based analysis.
+# Together they're about 1% of rows, so dropping them loses very little.
+df = df.dropna(subset=["order_id", "order_date"])
+
+print("Shape after:", df.shape)
+print(df.isnull().sum())
+
+# Exercise 4
+print("\n=== Exercise 4: Fix types ===")
+
+df["order_date"] = pd.to_datetime(df["order_date"], errors="coerce")
+print("Dates that became NaT:", df["order_date"].isna().sum())
+
+df = df.dropna(subset=["order_date"])
+
+df["unit_price"] = (
+    df["unit_price"]
+    .str.replace("$", "", regex=False)
+    .str.replace(",", "", regex=False)
+    .str.strip()
+    .astype(float)
+)
+
+df["quantity_sold"] = df["quantity_sold"].round().astype(int)
+
+df["revenue"] = (df["unit_price"] * df["quantity_sold"]).round(2)
+
+print(df.dtypes)
