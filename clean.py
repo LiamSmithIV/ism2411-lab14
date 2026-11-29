@@ -83,3 +83,14 @@ df = df[df["quantity_sold"] != 9999]
 
 # Keep negative revenue. Returns are refunds. Removing them would overstate sales. 
 print("Shape after dropping placeholders:", df.shape)
+
+# Exercise 7
+print("\n=== Exercise 7: Save ===")
+df.to_csv("data/clean_sales.csv", index=False)
+
+check = pd.read_csv("data/clean_sales.csv")
+check.info()
+
+check = pd.read_csv("data/clean_sales.csv", parse_dates=["order_date"])
+print(check.dtypes)
+print(check.shape)
