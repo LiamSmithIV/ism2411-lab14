@@ -58,3 +58,28 @@ df["quantity_sold"] = df["quantity_sold"].round().astype(int)
 df["revenue"] = (df["unit_price"] * df["quantity_sold"]).round(2)
 
 print(df.dtypes)
+
+# Exercise 5
+print("\n=== Exercise 5: Duplicates ===")
+print("Duplicate rows:", df.duplicated().sum())
+df = df.drop_duplicates()
+print("Shape after removing duplicates:", df.shape)
+
+# Exercise 6
+print("\n=== Exercise 6: Describe ===")
+print(df.describe())
+print("Rows with quantity 9999:", (df["quantity_sold"] == 9999).sum())
+print("Rows with negative revenue:", (df["revenue"] < 0).sum())
+
+# Suspicious statistics from describe():
+# 1. revenue max is $59,994, most likely a 9,999-quantity placeholder times a low price, not a
+#    real sale. The revenue mean ($441) is about 3x the median ($145) because of extreme values.
+# 2. unit_price and revenue go negative (min -$1,774.99 and -$3,268, 83 rows). These are
+#    returns, where the business refunded the customer.
+
+# Drop the 9,999 placeholder rows since they aren't real orders. If we were to keep them, it would
+# overstate quantity and revenue. 
+df = df[df["quantity_sold"] != 9999]
+
+# Keep negative revenue. Returns are refunds. Removing them would overstate sales. 
+print("Shape after dropping placeholders:", df.shape)
